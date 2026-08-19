@@ -1,0 +1,44 @@
+{
+  "instructions": [
+    {
+      "id": "1",
+      "title": "Tunnel till en miljö",
+      "command": "tunnel [miljö]",
+      "explanation": "Kör kommando 'tunnel [miljö]' där det går att välja antingen test, int eller dev. Om man bara kör kommandot 'tunnel' är default-värdet test (sadbtestblip1).",
+      "where": ".bash_functions"
+    },
+    {
+      "id": "2",
+      "title": "Kör en production build",
+      "command": "CI=true npm run build",
+      "explanation": "Innan man commitar och pushar till Jenkins kan man köra en production build lokalt på sin egen dator.",
+      "where": "BLIP GUI filen package.json",
+      "link": "https://github.com"
+    },
+    {
+      "title": "Lista alla användare",
+      "command": "list -a users",
+      "explanation": "Du får en detaljerad lista över alla användare som finns tillgängliga.",
+      "where": "Confluence",
+      "link": "www.dn.se",
+      "id": "0FdqinKV_xE"
+    },
+    {
+      "title": "Starta nytt react-projekt",
+      "command": "npm create vite@latest",
+      "explanation": "När man ska starta",
+      "where": "I datorn",
+      "link": "vite.com",
+      "id": "YW_O0ZHkJSw"
+    },
+    {
+      "title": "Städa lådan",
+      "command": "Nu ska vi städa lådan, Bamse och Toffsy",
+      "explanation": "Militärutrustad städtant tillsammans med en arbetsledare och en assistent",
+      "where": "I kaninrummet",
+      "link": "https://bamse-och-toffee.netlify.app/",
+      "id": "Zwj6imFJO6U"
+    }
+  ],
+  "$schema": "./node_modules/json-server/schema.json"
+}
