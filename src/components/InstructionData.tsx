@@ -1,28 +1,28 @@
-import { useState } from "react"
-import type { Instruction } from "../types"
+import { useState } from "react";
+import type { Instruction } from "../types";
 
 type InstructionDataProps = {
-  instruction: Instruction
-  setCurrentInstructionId: React.Dispatch<React.SetStateAction<string>>
-  onEditToggle: () => void // Triggers the modal flow up in App.tsx
-}
+  instruction: Instruction;
+  setCurrentInstructionId: React.Dispatch<React.SetStateAction<string>>;
+  onEditToggle: () => void;
+};
 
 const InstructionData = ({
   instruction,
   setCurrentInstructionId,
   onEditToggle,
 }: InstructionDataProps) => {
-  const [copied, setCopied] = useState(false)
+  const [copied, setCopied] = useState(false);
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(instruction.command)
-      setCopied(true)
-      setTimeout(() => setCopied(false), 2000)
+      await navigator.clipboard.writeText(instruction.command);
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
     } catch (err) {
-      console.error("Failed to copy text: ", err)
+      console.error("Failed to copy text: ", err);
     }
-  }
+  };
 
   return (
     <div className="instruction">
@@ -77,10 +77,11 @@ const InstructionData = ({
           <button
             type="button"
             className="button instruction-edit-btn"
-            onClick={onEditToggle} /* Opens modal prefilled in App.tsx */
+            onClick={onEditToggle}
           >
             Edit
           </button>
+
           <button
             type="button"
             className="button instruction-close"
@@ -91,7 +92,7 @@ const InstructionData = ({
         </div>
       </div>
     </div>
-  )
-}
+  );
+};
 
-export default InstructionData
+export default InstructionData;

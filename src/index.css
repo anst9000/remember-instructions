@@ -274,12 +274,49 @@ h1 {
 
 /* Snyggar till själva knapparna inuti griddet */
 .list-item-btn {
+  position: relative;
   width: 100%;
   text-align: center;
   justify-content: center;
   white-space: normal;
   word-break: break-word;
   padding: 1.75rem 1.25rem; /* Ger knapparna lite mer tjocklek och rymd */
+}
+
+/* Uppdaterad raderingsbox */
+.discrete-delete-box {
+  all: unset;
+  position: absolute;
+  top: 8px !important; /* Avstånd från överkanten av boxen */
+  right: 8px !important; /* Avstånd från högerkanten av boxen */
+  z-index: 10;
+
+  /* Kvadratisk form och mycket diskret grön färg som standard */
+  width: 1.5rem;
+  height: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(0, 255, 102, 0.15) !important;
+  border-radius: 4px;
+  background-color: #000000 !important;
+  color: rgba(0, 255, 102, 0.25) !important;
+
+  font-size: 0.8rem;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+/* Vid hover tänds krysset upp i full lysande grön retro-färg */
+.discrete-delete-box:hover {
+  border-color: #00ff66 !important;
+  color: #00ff66 !important;
+  background-color: rgba(0, 255, 102, 0.15) !important;
+  box-shadow: 0 0 8px rgba(0, 255, 102, 0.5);
+}
+
+.discrete-delete-box:active {
+  transform: scale(0.9);
 }
 
 /* ==========================================================================
@@ -319,47 +356,59 @@ h1 {
   font-size: 0.85rem;
   text-transform: uppercase;
   letter-spacing: 1px;
-  color: rgba(0, 255, 102, 0.5); /* Svagare grön för kontrast */
+  color: rgba(0, 255, 102, 0.6) !important;
 }
 
-/* Värden under etiketterna */
 .instruction-body-partial dd {
-  font-size: 1.15rem;
-  word-break: break-word;
+  font-size: 1.2rem;
 }
 
-/* Terminalkod-styling för kommandon */
 .code-text {
-  font-family: "VT323", monospace !important;
-  font-size: 1.4rem !important;
-  background-color: #050505 !important;
-  padding: 0.5rem 1rem;
+  font-family: "IBM Plex Mono", monospace !important;
+  background-color: #0a0a0a !important;
+  padding: 0.75rem;
+  border-radius: 6px;
+  border: 1px solid rgba(0, 255, 102, 0.2);
+}
+
+.copyable-command {
+  cursor: pointer;
+}
+
+.copy-badge {
+  font-size: 0.75rem;
+  padding: 0.2rem 0.5rem;
+  border: 1px solid #00ff66;
   border-radius: 4px;
-  border: 1px solid rgba(0, 255, 102, 0.3);
+  opacity: 0.6;
+}
+
+.copy-badge.copied {
+  background-color: #00ff66 !important;
+  color: #000000 !important;
+  opacity: 1;
 }
 
 .instruction-footer {
   display: flex;
-  flex-direction: row;
   justify-content: space-between;
-  align-items: center; /* Ensures text links and button bars share center alignment */
-  gap: 1.5rem;
-  width: 100%;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 2rem;
+  border-top: 2px dashed rgba(0, 255, 102, 0.4);
+  padding-top: 1.5rem;
 }
 
 .instruction-link {
   word-break: break-all;
-  font-size: 0.95rem;
   text-decoration: underline;
-  /* Prevents a long URL link from squishing the button width */
-  max-width: 70%;
 }
 
-.instruction-close {
-  /* Forces the button to stay right even if the link is missing */
+.instruction-actions {
+  display: flex;
+  gap: 1rem;
   margin-left: auto;
-  /* Prevents the button from shrinking if the layout wraps */
-  flex-shrink: 0;
 }
 
 /* ==========================================================================

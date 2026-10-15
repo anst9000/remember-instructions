@@ -9,14 +9,6 @@
       "id": "0FdqinKV_xE"
     },
     {
-      "title": "Starta nytt react-projekt",
-      "command": "npm create vite@latest",
-      "explanation": "När man ska starta",
-      "where": "I datorn",
-      "link": "vite.com",
-      "id": "YW_O0ZHkJSw"
-    },
-    {
       "title": "Städa lådan",
       "command": "Nu ska vi städa lådan, Bamse och Toffsy",
       "explanation": "Militärutrustad städtant tillsammans med en arbetsledare och en assistent",

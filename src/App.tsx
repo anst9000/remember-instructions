@@ -1,27 +1,27 @@
-import { useEffect, useMemo, useState } from "react"
-import AddInstructionModal from "./components/AddInstructionModal"
-import InstructionData from "./components/InstructionData"
-import InstructionList from "./components/InstructionList"
-import SearchSection from "./components/SearchSection"
-import type { Instruction } from "./types"
+import { useEffect, useMemo, useState } from "react";
+import AddInstructionModal from "./components/AddInstructionModal";
+import InstructionData from "./components/InstructionData";
+import InstructionList from "./components/InstructionList";
+import SearchSection from "./components/SearchSection";
+import type { Instruction } from "./types";
 
-const API_URL = "http://localhost:5000/instructions"
+const API_URL = "http://localhost:5000/instructions";
 
 function App() {
-  const [query, setQuery] = useState<string>("")
-  const [currentInstructionId, setCurrentInstructionId] = useState<string>("0")
-  const [instructions, setInstructions] = useState<Array<Instruction>>([])
-  const [modalIsOpen, setModalIsOpen] = useState(false)
+  const [query, setQuery] = useState<string>("");
+  const [currentInstructionId, setCurrentInstructionId] = useState<string>("0");
+  const [instructions, setInstructions] = useState<Array<Instruction>>([]);
+  const [modalIsOpen, setModalIsOpen] = useState(false);
 
   useEffect(() => {
     fetch(API_URL)
       .then((res) => res.json())
-      .then((data) => setInstructions(data))
-  }, [])
+      .then((data) => setInstructions(data));
+  }, []);
 
   // Track which instruction is being edited (null means standard create mode)
   const [editingInstruction, setEditingInstruction] =
-    useState<Instruction | null>(null)
+    useState<Instruction | null>(null);
 
   // Unified Save/Update handler engine
   const handleSaveInstruction = async (itemPayload: Instruction) => {
@@ -31,13 +31,13 @@ function App() {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(itemPayload),
-      })
+      });
 
       if (response.ok) {
-        const updated: Instruction = await response.json()
+        const updated: Instruction = await response.json();
         setInstructions((prev) =>
           prev.map((item) => (item.id === updated.id ? updated : item)),
-        )
+        );
       }
     } else {
       // ---- POST REQUEST (CREATE MODE) ----
@@ -45,46 +45,43 @@ function App() {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(itemPayload),
-      })
+      });
 
       if (response.ok) {
-        const saved: Instruction = await response.json()
-        setInstructions((prev) => [...prev, saved])
+        const saved: Instruction = await response.json();
+        setInstructions((prev) => [...prev, saved]);
       }
     }
-  }
+  };
+
+  // Raderingsfunktion för API och lokalt tillstånd
+  const handleDeleteInstruction = async (id: string) => {
+    const response = await fetch(`${API_URL}/${id}`, {
+      method: "DELETE",
+    });
+
+    if (response.ok) {
+      setInstructions((prev) => prev.filter((item) => item.id !== id));
+      setCurrentInstructionId("0");
+    }
+  };
 
   // Helper helper function to close modal and reset target selection clean
   const handleCloseModal = () => {
-    setModalIsOpen(false)
-    setEditingInstruction(null)
-  }
-
-  // 3. CREATE Data Function
-  const addInstruction = async (newItem: Omit<Instruction, "id">) => {
-    const response = await fetch(API_URL, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(newItem),
-    })
-
-    if (response.ok) {
-      const savedItem: Instruction = await response.json()
-      // Update state so the new item shows up instantly in the search list
-      setInstructions((prev) => [...prev, savedItem])
-    }
-  }
+    setModalIsOpen(false);
+    setEditingInstruction(null);
+  };
 
   const filteredInstructions = useMemo(() => {
     return instructions.filter((instruction: Instruction) =>
       instruction.title.toLowerCase().includes(query.toLowerCase()),
-    )
-  }, [instructions, query])
+    );
+  }, [instructions, query]);
 
-  // Hitta den valda instruktionen baserat på ID (säkrare än index-1 ifall listan filtreras/sorteras)
+  // Hitta den valda instruktionen baserat på ID
   const selectedInstruction = useMemo(() => {
-    return instructions.find((ins) => ins.id === currentInstructionId)
-  }, [instructions, currentInstructionId])
+    return instructions.find((ins) => ins.id === currentInstructionId);
+  }, [instructions, currentInstructionId]);
 
   return (
     <div className="container vt323-regular">
@@ -116,10 +113,9 @@ function App() {
         <InstructionData
           instruction={selectedInstruction}
           setCurrentInstructionId={setCurrentInstructionId}
-          // 1. ADD THIS TRIGGER TO ENTER EDIT MODE:
           onEditToggle={() => {
-            setEditingInstruction(selectedInstruction) // Tells the modal WHICH item to load
-            setModalIsOpen(true) // Opens the modal framework layer
+            setEditingInstruction(selectedInstruction);
+            setModalIsOpen(true);
           }}
         />
       ) : (
@@ -127,10 +123,11 @@ function App() {
           instructions={filteredInstructions}
           query={query}
           setCurrentInstructionId={setCurrentInstructionId}
+          onDelete={handleDeleteInstruction}
         />
       )}
     </div>
-  )
+  );
 }
 
-export default App
+export default App;
